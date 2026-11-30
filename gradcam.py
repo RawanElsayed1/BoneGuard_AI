@@ -17,6 +17,8 @@ def _to_pil(image):
 
 def generate_gradcam(image, label=None, model=None, alpha=0.45):
     image = _to_pil(image)
+    if max(image.size) > 1024:
+        image.thumbnail((1024, 1024))
     net, cfg = get_model()
     if model is not None:
         net = model
