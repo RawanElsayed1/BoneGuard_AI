@@ -1,0 +1,26 @@
+{
+  "model_name": "efficientnet_b0",
+  "class_names": [
+    "Normal",
+    "Benign",
+    "Malignant"
+  ],
+  "size": 384,
+  "mean": 0.1928391633235373,
+  "std": 0.23564865160413964,
+  "preprocessing": "convert to grayscale (L) -> letterbox to 384x384 (keep aspect, LANCZOS, black padding, centered) -> 3 channels -> ToTensor -> Normalize(mean, std)",
+  "mal_threshold": 0.1,
+  "decision_rule": "Malignant if P(Malignant) >= mal_threshold, otherwise argmax over Normal/Benign",
+  "epoch": 10,
+  "val_macro_f1": 0.7892156862745098,
+  "test_metrics": {
+    "macro_f1": 0.7652485847081318,
+    "normal_rec": 0.857707509881423,
+    "benign_rec": 0.7251184834123223,
+    "mal_rec": 0.8181818181818182,
+    "mal_prec": 0.5806451612903226,
+    "mal_as_normal": 3.0,
+    "n_pred_mal": 62.0
+  },
+  "test_auc": 0.9242545986193299
+}
