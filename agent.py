@@ -118,6 +118,7 @@ def run_agent(image):
         trace.append("Decision: HIGH confidence.")
     else:
         outcome["confidence_level"] = "Moderate"
+        outcome["needs_human_review"] = True
         trace.append("Decision: MODERATE confidence, add a caution note.")
 
     # ---------------- Step 4: Grad-CAM when needed ----------------
